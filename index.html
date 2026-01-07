@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="gradient-bg"></div>
+
+  <div class="app">
+    <!-- Header -->
+    <header class="hero">
+      <div>
+        <h1>All Expense Tracker</h1>
+        <p class="hero-subtitle">Track income & expenses easily</p>
+      </div>
+
+      <div class="hero-right">
+        <div class="theme-toggle">
+          <span>Dark</span>
+          <label class="switch">
+            <input type="checkbox" id="themeToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Balance / Overview -->
+    <section class="card glass card-balance">
+      <div class="balance-main">
+        <div class="balance-chip">Main Overview</div>
+        <p class="balance-label">Available Balance (Money you can use now)</p>
+        <p class="balance-value" id="balanceAmount">₹0.00</p>
+      </div>
+
+      <div class="balance-details">
+        <div class="mini-card income-card">
+          <p class="mini-label">Total Income</p>
+          <p class="mini-help">Monthly salary + extra income</p>
+          <p class="mini-value" id="totalIncome">₹0.00</p>
+        </div>
+
+        <div class="mini-card expense-card">
+          <p class="mini-label">Total Expense</p>
+          <p class="mini-help">All money you spent</p>
+          <p class="mini-value" id="totalExpense">₹0.00</p>
+        </div>
+      </div>
+
+      <div class="balance-summary-row">
+        <div>
+          <p class="summary-label">Today spent</p>
+          <p class="summary-value" id="todayExpense">₹0.00</p>
+        </div>
+        <div>
+          <p class="summary-label">This month</p>
+          <p class="summary-value" id="thisMonthExpense">₹0.00</p>
+        </div>
+        <div>
+          <p class="summary-label">Prev month</p>
+          <p class="summary-value" id="prevMonthExpense">₹0.00</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs glass">
+      <button class="tab tab-active" data-tab="addTab">Add</button>
+      <button class="tab" data-tab="historyTab">History</button>
+    </nav>
+
+    <!-- ADD TAB -->
+    <section id="addTab" class="tab-panel tab-panel-active">
+      <!-- Monthly income -->
+      <section class="card glass">
+        <h2>Monthly Income</h2>
+        <p class="label">Your fixed salary (optional)</p>
+        <input type="number" id="baseIncome" placeholder="e.g. 25000" />
+      </section>
+
+      <!-- Add transaction -->
+      <section class="card glass">
+        <div class="card-header-row">
+          <h2 id="formTitle">Add Transaction</h2>
+        </div>
+
+        <div class="field">
+          <span>Transaction Type</span>
+          <div class="type-toggle-wide">
+            <button class="type-btn type-btn-active" id="expenseTypeBtn">
+              Expense (Money going out)
+            </button>
+            <button class="type-btn" id="incomeTypeBtn">
+              Income (Money coming in)
+            </button>
+          </div>
+          <p id="typeHelpText" class="help-text">
+            Expense = You are spending money (Category-wise)
+          </p>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Amount (₹)</span>
+            <input type="number" id="amountInput" placeholder="Enter amount" />
+          </label>
+
+          <label class="field">
+            <span>Date</span>
+            <input type="date" id="dateInput" />
+          </label>
+        </div>
+
+        <!-- Categories (customizable) -->
+        <label class="field">
+          <span>Category (Customize)</span>
+
+          <div class="category-section">
+            <div class="chip-row" id="categoryChips"></div>
+
+            <div class="add-category-row">
+              <input type="text" id="newCategoryInput" placeholder="Add new category (e.g. Petrol)" />
+              <button id="addCategoryBtn" class="btn small">Add</button>
+            </div>
+
+            <p class="help-text">
+              Tip: To delete category, click the small “×” on the chip.
+            </p>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Description</span>
+          <textarea id="descInput" placeholder="Eg: Lunch, Bus ticket..."></textarea>
+        </label>
+
+        <div class="btn-row">
+          <button id="saveBtn" class="btn primary">Add Expense</button>
+          <button id="cancelEditBtn" class="btn" style="display:none;">Cancel</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- HISTORY TAB -->
+    <section id="historyTab" class="tab-panel">
+      <!-- Filters -->
+      <section class="card glass">
+        <div class="card-header-row">
+          <h2>Search & Filter</h2>
+        </div>
+
+        <div class="chip-row" id="filterCategoryChips"></div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>From</span>
+            <input type="date" id="filterDateFrom" />
+          </label>
+          <label class="field">
+            <span>To</span>
+            <input type="date" id="filterDateTo" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Min (₹)</span>
+            <input type="number" id="filterAmountMin" placeholder="0" />
+          </label>
+          <label class="field">
+            <span>Max (₹)</span>
+            <input type="number" id="filterAmountMax" placeholder="1000" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Totals + table -->
+      <section class="card glass">
+        <div class="category-toolbar">
+          <div>
+            <h2>Category Totals (Expense)</h2>
+            <ul id="categoryTotalsList" class="category-list"></ul>
+          </div>
+
+          <div class="btn-column">
+            <button id="exportCsvBtn" class="btn">Export CSV</button>
+            <button id="resetBtn" class="btn danger">Reset</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
